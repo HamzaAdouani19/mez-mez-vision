@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useI18n } from "../i18n";
+
+const defaultVideoThumbnail = "/images/dark.png";
 
 // Video data provided by user (normalized)
 export const videos = {
@@ -9,24 +12,21 @@ export const videos = {
       title: "MEZ MEZ VISION - SERIES",
       videoLink: "https://youtu.be/ePDgTgKR_kg?si=oSfq61iT0WqJ7Zrx",
       client: "KHALIL MEZDARI",
-      thumbnail: "/images/IMG_3787.JPG",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "cc2",
       title: "Ramadan vibes - SERIES",
       videoLink: "https://youtu.be/dZppD-x18qY?si=0JUZGn9G1MDCX48x",
       client: "FAYCEL CHAMAKH",
-      thumbnail: "/images/IMG_3788.JPG",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "cc3",
       title: "Ramadan vibes - SERIES",
       videoLink: "https://youtu.be/RYueWzh6YyA?si=u2Hy9R66BWaARIHr",
       client: "FAYCEL CHAMAKH",
-      thumbnail: "/images/IMG_3789.JPG",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "cc4",
@@ -34,8 +34,7 @@ export const videos = {
       videoLink:
         "https://www.instagram.com/reel/DD4a5_FN35X/?igsh=NnN4Zm8wMXo1ZGJl",
       client: "NABEUL'S ART SCHOOL",
-      thumbnail: "/images/IMG_3790.JPG",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
   ],
   corporateEvents: [
@@ -45,24 +44,21 @@ export const videos = {
       videoLink:
         "https://www.instagram.com/reel/DU0wbVqjZHT/?igsh=MWI5ZzI1dDhlZW50ag%3D%3D",
       client: "COBAM GROUP",
-      thumbnail: "/images/cover-ce-1.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "ce2",
       title: "HILFSWERK COMPETITION",
       videoLink: "https://www.facebook.com/reel/1125418382759736",
       client: "EMBASSY OF AUSTRIA IN TUNISIA",
-      thumbnail: "/images/cover-ce-2.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "ce3",
       title: "INTERVIEW",
       videoLink: "https://www.facebook.com/reel/1256697359570707",
       client: "Djerba Insolite",
-      thumbnail: "/images/cover-ce-3.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "ce4",
@@ -70,8 +66,7 @@ export const videos = {
       videoLink:
         "https://www.facebook.com/watch/?v=23940871452195899&rdid=lMX2UtTm4GLWqjIF",
       client: "CINEMA LAB OF TUNISIA",
-      thumbnail: "/images/cover-ce-4.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
   ],
   podcasts: [
@@ -80,24 +75,21 @@ export const videos = {
       title: "أن تولد من جديد - Podcast",
       videoLink: "https://www.youtube.com/watch?v=2MEUhWSN52o",
       client: "AH PRODUCTIONS",
-      thumbnail: "/images/cover-pod-1.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "pod2",
       title: "أن تولد من جديد - Podcast",
       videoLink: "https://www.youtube.com/watch?v=gdHTyLxdMuA",
       client: "AH PRODUCTIONS",
-      thumbnail: "/images/cover-pod-2.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "pod3",
       title: "أن تولد من جديد - Podcast",
       videoLink: "https://www.youtube.com/watch?v=YhFkduOztAk",
       client: "AH PRODUCTIONS",
-      thumbnail: "/images/cover-pod-3.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
   ],
   films: [
@@ -107,8 +99,7 @@ export const videos = {
       videoLink:
         "https://www.instagram.com/reel/DRKNZD4Cknm/?igsh=MmZkb3J3YzgyMzhy",
       client: "SAIF EDDINE LAHMAR",
-      thumbnail: "/images/cover-film-1.jpg",
-      year: "2023",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "film2",
@@ -116,8 +107,7 @@ export const videos = {
       videoLink:
         "https://www.instagram.com/reel/DEz9sLetK38/?igsh=MTFwYTlmdHh1emxpcA%3D%3D",
       client: "MAAIKE",
-      thumbnail: "/images/cover-film-2.jpg",
-      year: "2023",
+      thumbnail: defaultVideoThumbnail,
     },
   ],
   commercials: [
@@ -127,8 +117,7 @@ export const videos = {
       videoLink:
         "https://www.instagram.com/reel/C4OJ6uJo5bO/?igsh=MW1ibjBtZThrMm9vMA%3D%3D",
       client: "ROKY",
-      thumbnail: "/images/cover-com-1.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "com2",
@@ -136,8 +125,7 @@ export const videos = {
       videoLink:
         "https://www.facebook.com/watch/?v=1123817331874361&rdid=G2Ap0R39kV1eDn8y",
       client: "LIBIKA POWDER",
-      thumbnail: "/images/cover-com-2.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
   ],
   events: [
@@ -147,8 +135,7 @@ export const videos = {
       videoLink:
         "https://www.instagram.com/reel/DL24N3ZM3XJ/?igsh=cnd5dGVkbTJhazI0",
       client: "SKY COFFEE",
-      thumbnail: "/images/cover-ev-1.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "ev2",
@@ -156,8 +143,7 @@ export const videos = {
       videoLink:
         "https://www.linkedin.com/posts/khalil-mezdari-b19ba1316_a-glismpse-of-one-of-my-oldest-edits-activity-7439159766129598464-iEm_?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADPsI_cBnmINih1pu7Oxwo60Otu5Trkb8VY",
       client: "SANDY BEACH",
-      thumbnail: "/images/cover-ev-2.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "ev3",
@@ -165,8 +151,7 @@ export const videos = {
       videoLink:
         "https://www.instagram.com/reel/DOq3ge7jB3F/?igsh=enVzdmowYTlrYjh2",
       client: "AHLEM DECO",
-      thumbnail: "/images/cover-ev-3.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
     {
       id: "ev4",
@@ -174,20 +159,13 @@ export const videos = {
       videoLink:
         "https://www.instagram.com/reel/DOvAO4ljHrW/?igsh=N2Y4d25xYnZ1M21x",
       client: "FLAMINGO",
-      thumbnail: "/images/cover-ev-4.jpg",
-      year: "2024",
+      thumbnail: defaultVideoThumbnail,
     },
   ],
 };
 
 // Photo projects for the gallery
-export const photoProjects = [
-  { id: "img1", type: "image", src: "/images/IMG_3787.JPG", title: "Photo 1" },
-  { id: "img2", type: "image", src: "/images/IMG_3788.JPG", title: "Photo 2" },
-  { id: "img3", type: "image", src: "/images/IMG_3789.JPG", title: "Photo 3" },
-  { id: "img4", type: "image", src: "/images/IMG_3790.JPG", title: "Photo 4" },
-  { id: "img5", type: "image", src: "/images/IMG_3791.JPG", title: "Photo 5" },
-];
+
 
 // Flatten videos and normalize
 export const normalizedVideos = Object.values(videos)
@@ -197,13 +175,12 @@ export const normalizedVideos = Object.values(videos)
     type: "video",
     title: v.title,
     src: v.videoLink || v.src || "",
-    thumbnail: v.thumbnail || v.coverImage || "/images/video-placeholder.jpg",
+    thumbnail: v.thumbnail || v.coverImage || defaultVideoThumbnail,
     videoLink: v.videoLink || "",
     client: v.client || "",
-    year: v.year || "",
   }));
 
-export const projects = [...photoProjects, ...normalizedVideos];
+export const projects = [ ...normalizedVideos];
 
 export const categories = [
   { id: "contentCreation", label: "Content Creation" },
@@ -219,38 +196,14 @@ export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("contentCreation");
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+  const { t } = useI18n();
 
-  const categories = [
-    { id: "contentCreation", label: "Content Creation" },
-    { id: "corporateEvents", label: "Corporate Events" },
-    { id: "podcasts", label: "Podcasts" },
-    { id: "films", label: "Films" },
-    { id: "commercials", label: "Commercials" },
-    { id: "events", label: "Events" },
-  ];
+  const categoryList = categories.map((category) => ({
+    ...category,
+    label: t(`categories.${category.id}`),
+  }));
 
-  const currentVideos = normalizedVideos
-    .filter(
-      (v) =>
-        categories.find((c) => c.id === activeCategory) &&
-        Object.values(videos)
-          .flat()
-          .some((vid) => vid.id === v.id),
-    )
-    .filter((v) => {
-      // filter by category id mapping
-      const catMap = {
-        contentCreation: "contentCreation",
-        corporateEvents: "corporateEvents",
-        podcasts: "podcasts",
-        films: "films",
-        commercials: "commercials",
-        events: "events",
-      };
-      // find original video item
-      const allByCat = videos[catMap[activeCategory]] || [];
-      return allByCat.some((vv) => vv.id === v.id);
-    });
+  const currentVideos = videos[activeCategory] || [];
 
   const activeVideo = currentVideos[activeVideoIndex] || null;
 
@@ -303,13 +256,13 @@ export default function Projects() {
         {/* Header */}
         <div className="projects-header">
           <div>
-            <p className="projects-kicker">Video Portfolio</p>
-            <h2 className="projects-title">Our Latest Projects</h2>
+            <p className="projects-kicker">{t("projects.kicker")}</p>
+            <h2 className="projects-title">{t("projects.title")}</h2>
           </div>
 
           {/* Category Buttons */}
           <div className="projects-filters">
-            {categories.map((category) => (
+            {categoryList.map((category) => (
               <button
                 key={category.id}
                 type="button"
@@ -342,7 +295,7 @@ export default function Projects() {
                     type="button"
                     className="video-cover-button"
                     onClick={() => openVideoLink(activeVideo.videoLink)}
-                    aria-label={`Play ${activeVideo.title}`}
+                    aria-label={`${t("projects.play")} ${activeVideo.title}`}
                   >
                     <img
                       src={activeVideo.thumbnail}
@@ -366,7 +319,8 @@ export default function Projects() {
                     {activeVideo.description}
                   </p>
                   <p className="project-category-badge">
-                    📹 {categories.find((c) => c.id === activeCategory)?.label}
+                    📹{" "}
+                    {categoryList.find((c) => c.id === activeCategory)?.label}
                   </p>
                 </div>
               </motion.article>
@@ -409,7 +363,7 @@ export default function Projects() {
                       index === activeVideoIndex ? "is-active" : ""
                     }`}
                     onClick={() => goToVideo(index)}
-                    aria-label={`Go to ${video.title}`}
+                    aria-label={`${t("projects.pagination")} ${video.title}`}
                   >
                     {String(index + 1).padStart(2, "0")}
                   </button>
@@ -424,7 +378,7 @@ export default function Projects() {
           {/* Empty State */}
           {currentVideos.length === 0 && (
             <div className="projects-empty">
-              <p>No videos in this category yet</p>
+              <p>{t("projects.empty")}</p>
             </div>
           )}
         </div>

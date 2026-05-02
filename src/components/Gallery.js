@@ -1,14 +1,23 @@
 import React, { useState } from "react";
 import { projects, videos, categories } from "./projects";
+import { useI18n } from "../i18n";
+
 export default function PortfolioGallery() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const { t } = useI18n();
 
   // Filter by type
   const photoProjects = projects.filter((p) => p.type === "image");
   const videoProjectsAll = Object.values(videos).flat();
 
-  const categoryList = [{ id: "all", label: "All" }, ...categories];
+  const categoryList = [
+    { id: "all", label: t("gallery.all") },
+    ...categories.map((category) => ({
+      ...category,
+      label: t(`categories.${category.id}`),
+    })),
+  ];
 
   const displayedVideos =
     selectedCategory === "all"
@@ -16,7 +25,7 @@ export default function PortfolioGallery() {
       : videos[selectedCategory] || [];
 
   const openVideoOrSelect = (project) => {
-    if (project.type === "video" && project.videoLink) {
+    if (project.videoLink) {
       window.open(project.videoLink, "_blank");
       return;
     }
@@ -25,12 +34,8 @@ export default function PortfolioGallery() {
 
   return (
     <div id="gallery" className="gallery-container">
-      <h2 className="gallery-title">Gallery</h2>
+      <h2 className="gallery-title">{t("gallery.title")}</h2>
 
-      {/* PHOTOS ROW */}
-      <div className="section-header">
-        <h3 className="section-title">Photos</h3>
-      </div>
 
       <div className="gallery-row">
         <div
@@ -70,7 +75,7 @@ export default function PortfolioGallery() {
 
       {/* VIDEOS ROW */}
       <div className="section-header" style={{ marginTop: 28 }}>
-        <h3 className="section-title">Vidéos</h3>
+        <h3 className="section-title">{t("gallery.videos")}</h3>
       </div>
 
       {/* Category filter buttons */}

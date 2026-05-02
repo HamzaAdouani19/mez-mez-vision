@@ -7,9 +7,11 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import "./styles/App.css";
 import HeroCarousel from "./components/HeroCarousel";
+import { I18nProvider, useI18n } from "./i18n";
 
-function App() {
+function AppContent() {
   const [activeModal, setActiveModal] = useState(null);
+  const { t } = useI18n();
 
   const openModal = (mediaId) => {
     setActiveModal(mediaId);
@@ -37,16 +39,23 @@ function App() {
           </span>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-placeholder">
-              <h3>Your {activeModal}</h3>
-              <p>
-                In a real implementation, this would display your actual photo
-                or video.
-              </p>
+              <h3>
+                {t("modal.titlePrefix")} {activeModal}
+              </h3>
+              <p>{t("modal.description")}</p>
             </div>
           </div>
         </div>
       )}
     </div>
+  );
+}
+
+function App() {
+  return (
+    <I18nProvider>
+      <AppContent />
+    </I18nProvider>
   );
 }
 

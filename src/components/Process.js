@@ -1,17 +1,35 @@
-import React from 'react';
+import React from "react";
+import { useI18n } from "../i18n";
 
 const Process = () => {
+  const { t } = useI18n();
   const processSteps = [
-    { icon: 'fas fa-lightbulb', title: 'Concept', description: 'Developing the initial idea and visual approach for each project.' },
-    { icon: 'fas fa-camera', title: 'Capture', description: 'Carefully composing and capturing the visual elements.' },
-    { icon: 'fas fa-edit', title: 'Edit', description: 'Refining the visuals to enhance the narrative and emotional impact.' },
-    { icon: 'fas fa-eye', title: 'Present', description: 'Sharing the finished work with audiences.' }
+    {
+      icon: "fas fa-lightbulb",
+      title: t("process.steps.0.title"),
+      description: t("process.steps.0.description"),
+    },
+    {
+      icon: "fas fa-camera",
+      title: t("process.steps.1.title"),
+      description: t("process.steps.1.description"),
+    },
+    {
+      icon: "fas fa-edit",
+      title: t("process.steps.2.title"),
+      description: t("process.steps.2.description"),
+    },
+    {
+      icon: "fas fa-eye",
+      title: t("process.steps.3.title"),
+      description: t("process.steps.3.description"),
+    },
   ];
 
   return (
     <section className="process" id="process">
       <div className="container">
-        <h2 className="section-title">Process</h2>
+        <h2 className="section-title">{t("process.title")}</h2>
         <div className="process-steps">
           {processSteps.map((step, index) => (
             <div key={index} className="process-step">

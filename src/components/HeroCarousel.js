@@ -1,39 +1,18 @@
-// src/components/ImageCarousel.js
 import React, { useState, useEffect, useRef } from "react";
+import { useI18n } from "../i18n";
 
 const HeroCarousel = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const intervalRef = useRef(null);
+  const { t } = useI18n();
 
-  // Replace these URLs with your own images placed in public/images
-  // When using Create React App, files in `public/` are served from the site root
+  const slideCopy = t("hero.slides");
   const slides = [
-    {
-      id: 1,
-      image: "/images/IMG_3789.JPG",
-      title: "Capturing feelings",
-      description: "Where light meets shadow",
-    },
-    {
-      id: 2,
-      image: "/images/IMG_3788.JPG",
-      title: "Video Editing",
-      description: "A good edit turns a sentence into a statement",
-    },
-
-    {
-      id: 3,
-      image: "/images/IMG_3790.JPG",
-      title: "Writing concepts",
-      description: "Crafting scripts with a genuine voice",
-    },
-    {
-      id: 4,
-      image: "/images/IMG_3791.JPG",
-      title: "Viral Artistry",
-      description: "Commercial Storytelling with a Viral Heart",
-    },
+    { id: 1, image: "/images/IMG_3789.JPG", ...slideCopy[0] },
+    { id: 2, image: "/images/IMG_3788.JPG", ...slideCopy[1] },
+    { id: 3, image: "/images/IMG_3790.JPG", ...slideCopy[2] },
+    { id: 4, image: "/images/IMG_3791.JPG", ...slideCopy[3] },
   ];
 
   // Défilement automatique
@@ -104,7 +83,7 @@ const HeroCarousel = () => {
         <button
           className="carousel-btn prev-btn"
           onClick={prevSlide}
-          aria-label="Previous slide"
+          aria-label={t("hero.previous")}
         >
           <i className="fas fa-chevron-left" aria-hidden="true"></i>
         </button>
@@ -112,7 +91,7 @@ const HeroCarousel = () => {
         <button
           className="carousel-btn next-btn"
           onClick={nextSlide}
-          aria-label="Next slide"
+          aria-label={t("hero.next")}
         >
           <i className="fas fa-chevron-right" aria-hidden="true"></i>
         </button>
@@ -134,7 +113,7 @@ const HeroCarousel = () => {
           className="autoplay-btn"
           onClick={toggleAutoPlay}
           aria-pressed={isAutoPlaying}
-          aria-label={isAutoPlaying ? "Pause autoplay" : "Start autoplay"}
+          aria-label={isAutoPlaying ? t("hero.pause") : t("hero.play")}
         >
           <i
             className={`fas ${isAutoPlaying ? "fa-pause" : "fa-play"}`}
